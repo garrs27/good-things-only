@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Good Things Only — a feed that makes you feel better</title>
+<meta name="description" content="Only good things happening in the world: kindness, breakthroughs, rescues and hope, refreshed automatically from trusted positive-news sources.">
+<meta property="og:title" content="Good Things Only ☀️">
+<meta property="og:description" content="A social feed that only shows good things happening in the world. Built for the poidh bounty.">
+<meta property="og:image" content="og.png"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#fff7e6,#ffeef5 55%,#e8f6ff);color:#26221c;min-height:100vh}
+header{max-width:760px;margin:0 auto;padding:28px 18px 6px;text-align:center}
+h1{font-size:2.4rem;margin:.1em 0}.sub{color:#6b6252;margin:0 0 14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+button,input{font:inherit;border:1px solid #e3d5b8;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on{background:#ffb703;border-color:#ffb703;font-weight:700}
+input{cursor:text;min-width:180px}
+#status{font-size:.85rem;color:#8a7f68;text-align:center}
+main{max-width:760px;margin:0 auto;padding:10px 14px 40px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(120,90,20,.10)}
+.card h2{margin:.2em 0 .4em;font-size:1.25rem;line-height:1.3}
+.card a{color:inherit;text-decoration:none}.card a:hover{text-decoration:underline}
+.meta{font-size:.82rem;color:#97876a;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{background:#fff3d6;border-radius:999px;padding:2px 9px;font-weight:600}
+.desc{color:#4c463c;line-height:1.55}
+.actions{display:flex;gap:8px;margin-top:10px}.actions button{font-size:.85rem;padding:6px 12px}
+.hero{background:linear-gradient(135deg,#ffb703,#ff7b54);color:#fff;border-radius:20px;padding:22px;margin:16px 0}
+.hero h2{margin:.2em 0}.hero a{color:#fff}
+footer{text-align:center;color:#8a7f68;font-size:.85rem;padding:20px}
+</style></head><body>
+<header><div style="font-size:2.2rem">☀️</div><h1>Good Things Only</h1>
+<p class="sub">Scrolling, but it makes you feel <b>better</b> about the world.<br>Kindness, breakthroughs, rescues &amp; hope — refreshed automatically. No account needed.</p>
+<div class="bar" id="filters"></div>
+<div class="bar"><input id="q" type="search" placeholder="Search good things…">
+<button id="shuffle">🎲 One good thing</button><button id="refresh">↻ Refresh</button></div>
+<p id="status">Loading fresh good things…</p></header>
+<main><section class="hero" id="hero" hidden></section><div id="feed"></div></main>
+<footer>Stories belong to their publishers — every card links to the original source.<br>
+Built for the <a href="https://poidh.xyz/base/bounty/1627">poidh bounty: “Build a social feed that only shows good things”</a> · open source</footer>
+<script>
+const FEEDS=[["Good News Network","https://www.goodnewsnetwork.org/feed/"],
+["Positive News","https://www.positive.news/feed/"],
+["Sunny Skyz","https://www.sunnyskyz.com/rss/good-news"]];
+const SEED=[{"title": "Gearheads Roll into Community Toy Drive in a Sleigh Built from Converted Ford Ambulance (WATCH)", "link": "https://www.goodnewsnetwork.org/gearheads-roll-into-community-toy-drive-in-a-sleigh-built-from-converted-ford-ambulance-watch/", "source": "Good News Network", "date": "2026-12-25 19:00:31", "desc": "A tech company recently bought a beat-up 1990 Ford F-350 ambulance, and after the fashion of Top Gear,\u00a0turned it into Santa\u2019s sleigh then used it to collect and deliver Christmas\u00a0gifts for families in need. Lease End hel", "img": ""}, {"title": "Buddhist Kingdom Becomes 48th Nation to Eradicate Malaria", "link": "https://www.goodnewsnetwork.org/buddhist-kingdom-becomes-48th-nation-to-eradicate-malaria/", "source": "Good News Network", "date": "2026-12-25 16:30:16", "desc": "The World Health Organization (WHO) has certified the Himalayan state of Bhutan as malaria-free, marking a culmination of six decades of constant work. One might not imagine the country with the highest-average elevation", "img": ""}, {"title": "17-Year-Old \u2018Sock Kid\u2019 Collects and Donates More than 20,000 Winter Items Over 10 Years", "link": "https://www.goodnewsnetwork.org/sock-kid-aiden-silverton-20836-winter-items/", "source": "Good News Network", "date": "2026-12-25 14:00:48", "desc": "Aiden Silverton was 7 when he spotted a hole in a stranger\u2019s sock. Ten winters later, the Fort Thomas, Kentucky, teen known as \u201cThe Sock Kid\u201d is wrapping up his final clothing drive after collecting more than 20,000 wint", "img": ""}, {"title": "\u2018Christmas Miracle\u2019 Arrives as Viral Video Helps 81-Year-Old Finally Retire", "link": "https://www.goodnewsnetwork.org/christmas-miracle-81-year-old-retire/", "source": "Good News Network", "date": "2026-12-25 13:00:43", "desc": "For the first time, 81-year-old Paul McCarthy is spending Christmas as a retiree. McCarthy had been mowing lawns for money, seven days a week. That\u2019s how he was supporting himself and his wife, who has not been able to w", "img": ""}, {"title": "Good News in History, December 25", "link": "https://www.goodnewsnetwork.org/events061225/", "source": "Good News Network", "date": "2026-12-25 08:00:00", "desc": "This daily column at GNN.org features all the good news, anniversaries and notable birthdays from this day in history\u2014December 25.\nThe post Good News in History, December 25 appeared first on Good News Network.", "img": ""}, {"title": "How forgiveness and friendship can overcome hatred", "link": "https://www.positive.news/society/how-forgiveness-and-friendship-can-overcome-hatred/", "source": "Positive News", "date": "2026-12-24 05:00:34", "desc": "Maurits Chabot travelled the world to meet people who crossed seemingly impossible divides \u2013 and to discover how they did it\nThe post How forgiveness and friendship can overcome hatred appeared first on Positive News.", "img": ""}, {"title": "What went right in 2026: the top 24 good news stories of the year", "link": "https://www.positive.news/society/what-went-right-in-2026-the-good-news-that-mattered/", "source": "Positive News", "date": "2026-12-23 07:30:15", "desc": "The Global Ocean Treaty, medical breakthroughs, safer roads, surging renewables, resurgent species, and more\nThe post What went right in 2026: the top 24 good news stories of the year appeared first on Positive News.", "img": ""}, {"title": "How the world has changed for the better in your lifetime \u2013 according to you", "link": "https://www.positive.news/society/how-the-world-has-changed-for-the-better-in-your-lifetime-according-to-you/", "source": "Positive News", "date": "2026-12-22 08:29:50", "desc": "Positive News readers share the changes they\u2019ve witnessed over the years, from recovering wildlife to shifting social attitudes.\nThe post How the world has changed for the better in your lifetime \u2013 according to you appea", "img": ""}, {"title": "Wee-cycling \u2013 turning festivalgoers\u2019 pee into fertiliser for trees", "link": "https://www.positive.news/society/wee-cycling-the-startup-feeding-trees-with-festival-waste/", "source": "Positive News", "date": "2026-12-21 09:29:09", "desc": "A Bristol startup is putting festival waste to good use in a three-year trial to grow thousands of native trees in Wales\nThe post Wee-cycling \u2013 turning festivalgoers\u2019 pee into fertiliser for trees appeared first on Posit", "img": ""}, {"title": "What went right this week: Bhutan defeated malaria, plus more", "link": "https://www.positive.news/society/good-news-stories-from-week-51-of-2026/", "source": "Positive News", "date": "2026-12-18 05:42:39", "desc": "Bhutan defeated malaria, UK life expectancy hit a record high, and bison \u2018re-established\u2019 ancient habitats, plus more\nThe post What went right this week: Bhutan defeated malaria, plus more appeared first on Positive News", "img": ""}];
+const CATS={All:/./,Kindness:/kind|donat|help|volunteer|gift|community|friend|forgiv/i,
+Planet:/climate|ocean|forest|tree|species|wildlife|renewable|environment|malaria|health/i,
+Breakthroughs:/scient|breakthrough|medical|cure|space|discover|record|first/i,
+Animals:/dog|cat|animal|rescue|bison|whale|bird/i};
+let stories=[],cat="All";
+const $=s=>document.querySelector(s);
+function clean(t){const d=document.createElement("div");d.innerHTML=t||"";return d.textContent.trim()}
+async function load(){
+ $("#status").textContent="Fetching fresh good things…";
+ const got=[];
+ await Promise.allSettled(FEEDS.map(async([name,url])=>{
+   const r=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(url));
+   const j=await r.json(); if(j.status!=="ok")return;
+   j.items.forEach(i=>got.push({title:clean(i.title),link:i.link,source:name,date:i.pubDate,desc:clean(i.description).slice(0,240),img:i.thumbnail||""}));
+ }));
+ const seen=new Set(); stories=(got.length?got:SEED).filter(s=>!seen.has(s.link)&&seen.add(s.link))
+   .sort((a,b)=>new Date(b.date)-new Date(a.date));
+ $("#status").textContent=stories.length+" good things · updated "+new Date().toLocaleTimeString()+(got.length?" · live":" · cached");
+ render();
+}
+function card(s){
+ const id=btoa(unescape(encodeURIComponent(s.link))).slice(0,12);
+ return `<article class="card" id="s-${id}"><div class="meta"><span class="tag">${s.source}</span><span>${new Date(s.date).toLocaleDateString()}</span></div>
+ <h2><a href="${s.link}" target="_blank" rel="noopener">${s.title}</a></h2>
+ <p class="desc">${s.desc}…</p>
+ <div class="actions"><button onclick="shareStory('${id}','${encodeURIComponent(s.title)}')">Share</button>
+ <a href="${s.link}" target="_blank" rel="noopener"><button>Read at source ↗</button></a></div></article>`;
+}
+function render(){
+ const q=$("#q").value.toLowerCase();
+ const list=stories.filter(s=>CATS[cat].test(s.title+" "+s.desc)&&(!q||(s.title+s.desc).toLowerCase().includes(q)));
+ $("#feed").innerHTML=list.map(card).join("")||"<p style='text-align:center'>No good things match — try another filter ☀️</p>";
+ if(stories.length){const day=Math.floor(Date.now()/864e5),s=stories[day%stories.length];
+  $("#hero").hidden=false;$("#hero").innerHTML=`<div class="meta" style="color:#fff">☀️ GOOD THING OF THE DAY</div><h2><a href="${s.link}" target="_blank" rel="noopener">${s.title}</a></h2><p>${s.desc}…</p><small>${s.source}</small>`;}
+}
+function shareStory(id,title){
+ const url=location.origin+location.pathname+"#s-"+id;
+ if(navigator.share)navigator.share({title:decodeURIComponent(title),url});
+ else navigator.clipboard.writeText(url).then(()=>alert("Link copied ☀️"));
+}
+Object.keys(CATS).forEach(c=>{const b=document.createElement("button");b.textContent=c;if(c==="All")b.className="on";
+ b.onclick=()=>{cat=c;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));render()};$("#filters").appendChild(b)});
+$("#q").oninput=render;$("#refresh").onclick=load;
+$("#shuffle").onclick=()=>{const s=stories[Math.floor(Math.random()*stories.length)];
+ $("#hero").hidden=false;$("#hero").innerHTML=`<div class="meta" style="color:#fff">🎲 YOUR ONE GOOD THING</div><h2><a href="${s.link}" target="_blank" rel="noopener">${s.title}</a></h2><p>${s.desc}…</p><small>${s.source}</small>`;scrollTo({top:0,behavior:"smooth"})};
+load();setInterval(load,30*60*1000);
+if(location.hash)setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView(),1200);
+</script></body></html>
